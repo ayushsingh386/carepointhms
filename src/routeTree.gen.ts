@@ -15,6 +15,10 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedAppointmentsRouteImport } from './routes/_authenticated/appointments'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedDoctorsRouteImport } from './routes/_authenticated/doctors'
+import { Route as AuthenticatedBillingInvoiceIdRouteImport } from './routes/_authenticated/billing.$invoiceId'
+import { Route as AuthenticatedDischargeAdmissionIdRouteImport } from './routes/_authenticated/discharge.$admissionId'
+import { Route as AuthenticatedIpdAdmissionIdRouteImport } from './routes/_authenticated/ipd.$admissionId'
+import { Route as AuthenticatedOpdAppointmentIdRouteImport } from './routes/_authenticated/opd.$appointmentId'
 import { Route as AuthenticatedPatientsIndexRouteImport } from './routes/_authenticated/patients.index'
 import { Route as AuthenticatedPatientsIdRouteImport } from './routes/_authenticated/patients.$id'
 
@@ -48,6 +52,30 @@ const AuthenticatedDoctorsRoute = AuthenticatedDoctorsRouteImport.update({
   path: '/doctors',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedBillingInvoiceIdRoute =
+  AuthenticatedBillingInvoiceIdRouteImport.update({
+    id: '/billing/$invoiceId',
+    path: '/billing/$invoiceId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedDischargeAdmissionIdRoute =
+  AuthenticatedDischargeAdmissionIdRouteImport.update({
+    id: '/discharge/$admissionId',
+    path: '/discharge/$admissionId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedIpdAdmissionIdRoute =
+  AuthenticatedIpdAdmissionIdRouteImport.update({
+    id: '/ipd/$admissionId',
+    path: '/ipd/$admissionId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedOpdAppointmentIdRoute =
+  AuthenticatedOpdAppointmentIdRouteImport.update({
+    id: '/opd/$appointmentId',
+    path: '/opd/$appointmentId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedPatientsIndexRoute =
   AuthenticatedPatientsIndexRouteImport.update({
     id: '/patients/',
@@ -66,6 +94,10 @@ export interface FileRoutesByFullPath {
   '/appointments': typeof AuthenticatedAppointmentsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/doctors': typeof AuthenticatedDoctorsRoute
+  '/billing/$invoiceId': typeof AuthenticatedBillingInvoiceIdRoute
+  '/discharge/$admissionId': typeof AuthenticatedDischargeAdmissionIdRoute
+  '/ipd/$admissionId': typeof AuthenticatedIpdAdmissionIdRoute
+  '/opd/$appointmentId': typeof AuthenticatedOpdAppointmentIdRoute
   '/patients/$id': typeof AuthenticatedPatientsIdRoute
   '/patients/': typeof AuthenticatedPatientsIndexRoute
 }
@@ -75,6 +107,10 @@ export interface FileRoutesByTo {
   '/appointments': typeof AuthenticatedAppointmentsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/doctors': typeof AuthenticatedDoctorsRoute
+  '/billing/$invoiceId': typeof AuthenticatedBillingInvoiceIdRoute
+  '/discharge/$admissionId': typeof AuthenticatedDischargeAdmissionIdRoute
+  '/ipd/$admissionId': typeof AuthenticatedIpdAdmissionIdRoute
+  '/opd/$appointmentId': typeof AuthenticatedOpdAppointmentIdRoute
   '/patients/$id': typeof AuthenticatedPatientsIdRoute
   '/patients': typeof AuthenticatedPatientsIndexRoute
 }
@@ -86,6 +122,10 @@ export interface FileRoutesById {
   '/_authenticated/appointments': typeof AuthenticatedAppointmentsRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/doctors': typeof AuthenticatedDoctorsRoute
+  '/_authenticated/billing/$invoiceId': typeof AuthenticatedBillingInvoiceIdRoute
+  '/_authenticated/discharge/$admissionId': typeof AuthenticatedDischargeAdmissionIdRoute
+  '/_authenticated/ipd/$admissionId': typeof AuthenticatedIpdAdmissionIdRoute
+  '/_authenticated/opd/$appointmentId': typeof AuthenticatedOpdAppointmentIdRoute
   '/_authenticated/patients/$id': typeof AuthenticatedPatientsIdRoute
   '/_authenticated/patients/': typeof AuthenticatedPatientsIndexRoute
 }
@@ -97,6 +137,10 @@ export interface FileRouteTypes {
     | '/appointments'
     | '/dashboard'
     | '/doctors'
+    | '/billing/$invoiceId'
+    | '/discharge/$admissionId'
+    | '/ipd/$admissionId'
+    | '/opd/$appointmentId'
     | '/patients/$id'
     | '/patients/'
   fileRoutesByTo: FileRoutesByTo
@@ -106,6 +150,10 @@ export interface FileRouteTypes {
     | '/appointments'
     | '/dashboard'
     | '/doctors'
+    | '/billing/$invoiceId'
+    | '/discharge/$admissionId'
+    | '/ipd/$admissionId'
+    | '/opd/$appointmentId'
     | '/patients/$id'
     | '/patients'
   id:
@@ -116,6 +164,10 @@ export interface FileRouteTypes {
     | '/_authenticated/appointments'
     | '/_authenticated/dashboard'
     | '/_authenticated/doctors'
+    | '/_authenticated/billing/$invoiceId'
+    | '/_authenticated/discharge/$admissionId'
+    | '/_authenticated/ipd/$admissionId'
+    | '/_authenticated/opd/$appointmentId'
     | '/_authenticated/patients/$id'
     | '/_authenticated/patients/'
   fileRoutesById: FileRoutesById
@@ -170,6 +222,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDoctorsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/billing/$invoiceId': {
+      id: '/_authenticated/billing/$invoiceId'
+      path: '/billing/$invoiceId'
+      fullPath: '/billing/$invoiceId'
+      preLoaderRoute: typeof AuthenticatedBillingInvoiceIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/discharge/$admissionId': {
+      id: '/_authenticated/discharge/$admissionId'
+      path: '/discharge/$admissionId'
+      fullPath: '/discharge/$admissionId'
+      preLoaderRoute: typeof AuthenticatedDischargeAdmissionIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/ipd/$admissionId': {
+      id: '/_authenticated/ipd/$admissionId'
+      path: '/ipd/$admissionId'
+      fullPath: '/ipd/$admissionId'
+      preLoaderRoute: typeof AuthenticatedIpdAdmissionIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/opd/$appointmentId': {
+      id: '/_authenticated/opd/$appointmentId'
+      path: '/opd/$appointmentId'
+      fullPath: '/opd/$appointmentId'
+      preLoaderRoute: typeof AuthenticatedOpdAppointmentIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/patients/': {
       id: '/_authenticated/patients/'
       path: '/patients'
@@ -191,6 +271,10 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAppointmentsRoute: typeof AuthenticatedAppointmentsRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedDoctorsRoute: typeof AuthenticatedDoctorsRoute
+  AuthenticatedBillingInvoiceIdRoute: typeof AuthenticatedBillingInvoiceIdRoute
+  AuthenticatedDischargeAdmissionIdRoute: typeof AuthenticatedDischargeAdmissionIdRoute
+  AuthenticatedIpdAdmissionIdRoute: typeof AuthenticatedIpdAdmissionIdRoute
+  AuthenticatedOpdAppointmentIdRoute: typeof AuthenticatedOpdAppointmentIdRoute
   AuthenticatedPatientsIdRoute: typeof AuthenticatedPatientsIdRoute
   AuthenticatedPatientsIndexRoute: typeof AuthenticatedPatientsIndexRoute
 }
@@ -199,6 +283,11 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAppointmentsRoute: AuthenticatedAppointmentsRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedDoctorsRoute: AuthenticatedDoctorsRoute,
+  AuthenticatedBillingInvoiceIdRoute: AuthenticatedBillingInvoiceIdRoute,
+  AuthenticatedDischargeAdmissionIdRoute:
+    AuthenticatedDischargeAdmissionIdRoute,
+  AuthenticatedIpdAdmissionIdRoute: AuthenticatedIpdAdmissionIdRoute,
+  AuthenticatedOpdAppointmentIdRoute: AuthenticatedOpdAppointmentIdRoute,
   AuthenticatedPatientsIdRoute: AuthenticatedPatientsIdRoute,
   AuthenticatedPatientsIndexRoute: AuthenticatedPatientsIndexRoute,
 }
