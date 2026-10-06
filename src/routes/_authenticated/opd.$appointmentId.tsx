@@ -84,7 +84,7 @@ function Consult() {
       }
       const r = await supabase.from("appointments").update({ status: "completed" }).eq("id", a.id);
       if (r.error) throw r.error;
-    }, "Consultation saved").then((ok) => ok && navigate({ to: "/opd" }));
+    }, "Consultation saved").then((ok) => { if (ok) navigate({ to: "/opd" }); });
   };
 
   const setItem = (i: number, k: keyof Item, val: string) => setItems(items.map((it, j) => (j === i ? { ...it, [k]: val } : it)));
