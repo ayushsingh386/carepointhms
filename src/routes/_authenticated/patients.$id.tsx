@@ -55,7 +55,10 @@ function PatientProfile() {
       <PageHeader
         title={p.full_name}
         subtitle={`${p.uhid} · ${age(p.date_of_birth)} · ${p.gender ?? "—"} · ${p.phone ?? "no phone"}`}
-        actions={can(me, "receptionist") && <Button variant="outline" onClick={() => setEdit(true)}>Edit details</Button>}
+        actions={<>
+          <Button asChild><Link to="/patient-report/$id" params={{ id }}>Create patient report</Link></Button>
+          {can(me, "receptionist") && <Button variant="outline" onClick={() => setEdit(true)}>Edit details</Button>}
+        </>}
       />
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6">
