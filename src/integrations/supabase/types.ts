@@ -31,6 +31,7 @@ export type Database = {
           status: Database["public"]["Enums"]["admission_status"]
           ward_id: string | null
         }
+        ComputedFields: never
         Insert: {
           admitted_at?: string | null
           bed_billed_until?: string | null
@@ -108,6 +109,7 @@ export type Database = {
           reason: string | null
           status: Database["public"]["Enums"]["appointment_status"]
         }
+        ComputedFields: never
         Insert: {
           appointment_date: string
           appointment_time: string
@@ -169,6 +171,7 @@ export type Database = {
           user_id: string | null
           user_role: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
@@ -199,6 +202,7 @@ export type Database = {
           status: Database["public"]["Enums"]["bed_status"]
           ward_id: string
         }
+        ComputedFields: never
         Insert: {
           bed_number: string
           id?: string
@@ -240,6 +244,7 @@ export type Database = {
           symptoms: string | null
           treatment_plan: string | null
         }
+        ComputedFields: never
         Insert: {
           appointment_id?: string | null
           chief_complaint?: string | null
@@ -309,6 +314,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -336,6 +342,7 @@ export type Database = {
           patient_id: string
           treatment_provided: string | null
         }
+        ComputedFields: never
         Insert: {
           admission_id: string
           created_at?: string
@@ -400,6 +407,7 @@ export type Database = {
           specialization: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           consultation_fee?: number
           created_at?: string
@@ -449,6 +457,7 @@ export type Database = {
           quantity: number
           unit_price: number
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -492,6 +501,7 @@ export type Database = {
           tax: number
           total: number
         }
+        ComputedFields: never
         Insert: {
           amount_paid?: number
           created_at?: string
@@ -549,6 +559,7 @@ export type Database = {
           technician_id: string | null
           test_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           consultation_id?: string | null
@@ -631,6 +642,7 @@ export type Database = {
           price: number
           reference_range: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -660,6 +672,7 @@ export type Database = {
           selling_price: number
           stock_quantity: number
         }
+        ComputedFields: never
         Insert: {
           batch_number?: string | null
           created_at?: string
@@ -695,6 +708,7 @@ export type Database = {
           note: string
           patient_id: string
         }
+        ComputedFields: never
         Insert: {
           admission_id: string
           created_at?: string
@@ -747,6 +761,7 @@ export type Database = {
           uhid: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           allergies?: string | null
@@ -795,6 +810,7 @@ export type Database = {
           recorded_by: string | null
           reference: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -833,6 +849,7 @@ export type Database = {
           prescription_id: string | null
           quantity: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -879,6 +896,7 @@ export type Database = {
           prescription_id: string
           quantity: number
         }
+        ComputedFields: never
         Insert: {
           dosage?: string | null
           duration?: string | null
@@ -931,6 +949,7 @@ export type Database = {
           rx_number: string
           status: Database["public"]["Enums"]["rx_status"]
         }
+        ComputedFields: never
         Insert: {
           admission_id?: string | null
           consultation_id?: string | null
@@ -1005,6 +1024,7 @@ export type Database = {
           id: string
           is_active: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -1029,6 +1049,7 @@ export type Database = {
           name: string
           price: number
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -1051,6 +1072,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -1086,6 +1108,7 @@ export type Database = {
           temperature: number | null
           weight: number | null
         }
+        ComputedFields: never
         Insert: {
           admission_id?: string | null
           blood_pressure?: string | null
@@ -1145,6 +1168,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           daily_rate?: number
